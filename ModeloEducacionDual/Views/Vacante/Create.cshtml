@@ -1,0 +1,232 @@
+@model ModeloEducacionDual.Models.Vacante
+
+@{
+    ViewData["Title"] = "Nueva vacante";
+    
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+<style>
+    .page-wrap {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        max-width: 860px;
+        margin: 2.5rem auto;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+    }
+    .sidebar {
+        background: #0f1e35;
+        padding: 2.5rem 1.8rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+    .sidebar-back {
+        color: rgba(255,255,255,0.35);
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: color 0.2s;
+    }
+    .sidebar-back:hover { color: #c9933a; }
+    .sidebar-title {
+        font-family: 'Fraunces', serif;
+        color: #f5f0e8;
+        font-size: 1.5rem;
+        font-weight: 300;
+        line-height: 1.2;
+    }
+    .sidebar-title em { font-style: italic; color: #c9933a; }
+    .sidebar-steps { display: flex; flex-direction: column; margin-top: auto; }
+    .step {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0.7rem 0;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+        width: 22px; height: 22px;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 0.68rem; font-weight: 500; flex-shrink: 0;
+    }
+    .step-num.active { background: #c9933a; color: #0f1e35; }
+    .step-num.pending { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.3); }
+    .step-label { font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+    .step-label.active { color: #f5f0e8; font-weight: 500; }
+    .form-panel { background: #fff; padding: 2.5rem 2.8rem; }
+    .form-header {
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #f0ece4;
+    }
+    .form-eyebrow {
+        font-size: 0.7rem; letter-spacing: 0.12em;
+        text-transform: uppercase; color: #c9933a;
+        font-weight: 500; margin-bottom: 0.5rem;
+    }
+    .form-title {
+        font-family: 'Fraunces', serif;
+        font-size: 1.6rem; color: #0f1e35; font-weight: 300;
+    }
+    .field-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.2rem; margin-bottom: 1.2rem;
+    }
+    .field-group.full { grid-template-columns: 1fr; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label {
+        font-size: 0.75rem; font-weight: 500;
+        color: #0f1e35; letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+    .field .form-control, .field .form-select {
+        border: 1.5px solid #e8e0d0;
+        border-radius: 6px;
+        padding: 0.7rem 0.9rem;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.88rem; color: #0f1e35;
+        background: #faf8f5;
+        transition: border-color 0.2s, background 0.2s;
+    }
+    .field .form-control:focus, .field .form-select:focus {
+        border-color: #c9933a;
+        background: #fff;
+        box-shadow: none;
+    }
+    .field .text-danger { font-size: 0.75rem; }
+    .field textarea.form-control { resize: vertical; min-height: 100px; }
+    .char-count { font-size: 0.68rem; color: #b0a898; text-align: right; }
+    .toggle-row {
+        display: flex; align-items: center;
+        justify-content: space-between;
+        padding: 0.9rem 1rem;
+        background: #faf8f5;
+        border: 1.5px solid #e8e0d0;
+        border-radius: 6px; margin-bottom: 1.5rem;
+    }
+    .toggle-label { font-size: 0.82rem; font-weight: 500; color: #0f1e35; }
+    .toggle-sub { font-size: 0.72rem; color: #8a8070; margin-top: 2px; }
+    .form-check-input { width: 40px; height: 22px; cursor: pointer; }
+    .form-check-input:checked { background-color: #c9933a; border-color: #c9933a; }
+    .form-actions {
+        display: flex; align-items: center; gap: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #f0ece4;
+    }
+    .btn-submit {
+        background: #0f1e35; color: #f5f0e8;
+        border: none; padding: 0.75rem 2rem;
+        border-radius: 6px; font-family: 'DM Sans', sans-serif;
+        font-size: 0.88rem; font-weight: 500;
+        cursor: pointer; transition: background 0.2s, transform 0.15s;
+    }
+    .btn-submit:hover { background: #c9933a; transform: translateY(-1px); }
+    .btn-cancel {
+        background: none; border: 1.5px solid #e8e0d0;
+        color: #8a8070; padding: 0.75rem 1.5rem;
+        border-radius: 6px; font-family: 'DM Sans', sans-serif;
+        font-size: 0.88rem; text-decoration: none;
+        transition: all 0.2s;
+    }
+    .btn-cancel:hover { border-color: #0f1e35; color: #0f1e35; }
+</style>
+
+<div class="page-wrap">
+    <div class="sidebar">
+        <a asp-action="Index" class="sidebar-back">← Vacantes</a>
+        <div class="sidebar-title">Nueva<br><em>vacante</em></div>
+        <div class="sidebar-steps">
+            <div class="step">
+                <div class="step-num active">1</div>
+                <span class="step-label active">Información general</span>
+            </div>
+            <div class="step">
+                <div class="step-num pending">2</div>
+                <span class="step-label">Empresa</span>
+            </div>
+            <div class="step">
+                <div class="step-num pending">3</div>
+                <span class="step-label">Estado</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-panel">
+        <div class="form-header">
+            <div class="form-eyebrow">Nueva vacante</div>
+            <div class="form-title">Información general</div>
+        </div>
+
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="field-group full">
+                <div class="field">
+                    <label asp-for="Titulo">Título de la vacante</label>
+                    <input asp-for="Titulo" class="form-control"
+                           placeholder="Ej. Desarrollador de software Jr."/>
+                    <span asp-validation-for="Titulo" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <div class="field">
+                    <label asp-for="CarreraSolicitada">Carrera solicitada</label>
+                    <input asp-for="CarreraSolicitada" class="form-control"
+                           placeholder="Ej. Ing. en Sistemas"/>
+                    <span asp-validation-for="CarreraSolicitada" class="text-danger"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="IdEmpresa">Empresa</label>
+                    <select asp-for="IdEmpresa" asp-items="ViewBag.IdEmpresa"
+                            class="form-select">
+                        <option value="">— Selecciona una empresa —</option>
+                    </select>
+                    <span asp-validation-for="IdEmpresa" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="field-group full">
+                <div class="field">
+                    <label asp-for="Descripcion">Descripción</label>
+                    <textarea asp-for="Descripcion" class="form-control"
+                              placeholder="Describe las actividades, requisitos y beneficios..."
+                              id="descInput"
+                              oninput="document.getElementById('charCount').textContent = this.value.length + ' caracteres'">
+                    </textarea>
+                    <div class="char-count" id="charCount">0 caracteres</div>
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="toggle-row">
+                <div>
+                    <div class="toggle-label">Vacante activa</div>
+                    <div class="toggle-sub">Visible para estudiantes al guardar</div>
+                </div>
+                <input asp-for="Activa" class="form-check-input"
+                       type="checkbox" role="switch"/>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">Guardar vacante</button>
+                <a asp-action="Index" class="btn-cancel">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

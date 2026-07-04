@@ -1,0 +1,56 @@
+@model IEnumerable<ModeloEducacionDual.Models.Vacante>
+
+@{
+    ViewData["Title"] = "Vacantes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Vacantes</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Nueva vacante</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No hay vacantes registradas aún.</div>
+}
+else
+{
+    <table class="table table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Título</th>
+                <th>Empresa</th>
+                <th>Carrera solicitada</th>
+                <th>Fecha publicación</th>
+                <th>Estado</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var vacante in Model)
+            {
+                <tr>
+                    <td>@vacante.Titulo</td>
+                    <td>@vacante.Empresa?.NombreEmpresa</td>
+                    <td>@vacante.CarreraSolicitada</td>
+                    <td>@vacante.FechaPublicacion.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        @if (vacante.Activa)
+                        {
+                            <span class="badge bg-success">Activa</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Inactiva</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@vacante.Id" class="btn btn-sm btn-outline-secondary">Ver</a>
+                        <a asp-action="Edit" asp-route-id="@vacante.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@vacante.Id" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,233 @@
+@model IEnumerable<ModeloEducacionDual.Models.Postulacion>
+
+@{
+    ViewData["Title"] = "Postulaciones";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+<style>
+    .page-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 2rem;
+        padding-bottom: 1.2rem;
+        border-bottom: 1px solid #e8e0d0;
+    }
+    .page-eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #c9933a;
+        font-weight: 500;
+        margin-bottom: 0.4rem;
+    }
+    .page-title {
+        font-family: 'Fraunces', serif;
+        font-size: 2rem;
+        color: #0f1e35;
+        font-weight: 300;
+    }
+    .btn-nuevo {
+        background: #0f1e35;
+        color: #f5f0e8;
+        border: none;
+        padding: 0.65rem 1.4rem;
+        border-radius: 6px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 0.2s, transform 0.15s;
+        display: inline-block;
+    }
+    .btn-nuevo:hover { background: #c9933a; color: #fff; transform: translateY(-1px); }
+    .filtros {
+        display: flex;
+        gap: 0.6rem;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+    }
+    .filtro-btn {
+        font-size: 0.75rem;
+        font-weight: 500;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        border: 1.5px solid #e8e0d0;
+        background: #fff;
+        color: #8a8070;
+        cursor: pointer;
+        transition: all 0.15s;
+        font-family: 'DM Sans', sans-serif;
+    }
+    .filtro-btn:hover, .filtro-btn.active { border-color: #0f1e35; color: #0f1e35; background: #f5f0e8; }
+    .filtro-btn.f-pendiente.active  { border-color: #c9933a; color: #856404; background: #fef3cd; }
+    .filtro-btn.f-aceptada.active   { border-color: #27ae60; color: #155724; background: #d1f2e0; }
+    .filtro-btn.f-rechazada.active  { border-color: #e05a5a; color: #721c24; background: #fde8e8; }
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: #fff;
+        border-radius: 10px;
+        border: 1.5px dashed #e8e0d0;
+    }
+    .empty-state p { color: #8a8070; font-size: 0.95rem; margin-bottom: 1.2rem; }
+    .post-table {
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    }
+    .post-table table { width: 100%; border-collapse: collapse; }
+    .post-table thead { background: #0f1e35; }
+    .post-table thead th {
+        color: rgba(245,240,232,0.7);
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 1rem 1.2rem;
+        text-align: left;
+    }
+    .post-table tbody tr {
+        border-bottom: 1px solid #f0ece4;
+        transition: background 0.15s;
+    }
+    .post-table tbody tr:last-child { border-bottom: none; }
+    .post-table tbody tr:hover { background: #faf8f5; }
+    .post-table tbody td {
+        padding: 1rem 1.2rem;
+        font-size: 0.88rem;
+        color: #0f1e35;
+        vertical-align: middle;
+    }
+    .estudiante-nombre { font-weight: 500; }
+    .numcontrol {
+        font-family: monospace;
+        font-size: 0.78rem;
+        background: #f0ece4;
+        padding: 2px 7px;
+        border-radius: 4px;
+        color: #5a4a35;
+        display: block;
+        margin-top: 3px;
+    }
+    .vacante-titulo { font-weight: 500; }
+    .empresa-nombre { font-size: 0.78rem; color: #8a8070; margin-top: 2px; }
+    .badge-estado {
+        font-size: 0.7rem;
+        font-weight: 500;
+        padding: 4px 12px;
+        border-radius: 20px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+    .badge-pendiente  { background: #fef3cd; color: #856404; }
+    .badge-aceptada   { background: #d1f2e0; color: #155724; }
+    .badge-rechazada  { background: #fde8e8; color: #721c24; }
+    .td-actions { text-align: right; white-space: nowrap; }
+    .btn-accion {
+        font-size: 0.75rem;
+        padding: 0.32rem 0.8rem;
+        border-radius: 5px;
+        text-decoration: none;
+        border: 1.5px solid;
+        margin-left: 4px;
+        transition: all 0.15s;
+        display: inline-block;
+    }
+    .btn-ver  { border-color: #e8e0d0; color: #8a8070; }
+    .btn-ver:hover  { border-color: #0f1e35; color: #0f1e35; }
+    .btn-edit { border-color: #c9933a; color: #c9933a; }
+    .btn-edit:hover { background: #c9933a; color: #fff; }
+    .btn-del  { border-color: #e05a5a; color: #e05a5a; }
+    .btn-del:hover  { background: #e05a5a; color: #fff; }
+</style>
+
+<div class="page-header">
+    <div>
+        <div class="page-eyebrow">Gestión de postulaciones</div>
+        <div class="page-title">Postulaciones</div>
+    </div>
+    <a asp-action="Create" class="btn-nuevo">+ Nueva postulación</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <p>No hay postulaciones registradas aún.</p>
+        <a asp-action="Create" class="btn-nuevo">Registrar primera postulación</a>
+    </div>
+}
+else
+{
+    <div class="filtros">
+        <button class="filtro-btn active" onclick="filtrar('todos', this)">
+            Todas (@Model.Count())
+        </button>
+        <button class="filtro-btn f-pendiente" onclick="filtrar('pendiente', this)">
+            Pendientes (@Model.Count(p => p.Estado == ModeloEducacionDual.Models.EstadoPostulacion.Pendiente))
+        </button>
+        <button class="filtro-btn f-aceptada" onclick="filtrar('aceptada', this)">
+            Aceptadas (@Model.Count(p => p.Estado == ModeloEducacionDual.Models.EstadoPostulacion.Aceptada))
+        </button>
+        <button class="filtro-btn f-rechazada" onclick="filtrar('rechazada', this)">
+            Rechazadas (@Model.Count(p => p.Estado == ModeloEducacionDual.Models.EstadoPostulacion.Rechazada))
+        </button>
+    </div>
+
+    <div class="post-table">
+        <table id="tablaPostulaciones">
+            <thead>
+                <tr>
+                    <th>Estudiante</th>
+                    <th>Vacante</th>
+                    <th>Estado</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr data-estado="@p.Estado.ToString().ToLower()">
+                        <td>
+                            <span class="estudiante-nombre">
+                                @p.Estudiante?.Apellido, @p.Estudiante?.Nombre
+                            </span>
+                            <span class="numcontrol">@p.NumControl</span>
+                        </td>
+                        <td>
+                            <div class="vacante-titulo">@p.Vacante?.Titulo</div>
+                            <div class="empresa-nombre">@p.Vacante?.Empresa?.NombreEmpresa</div>
+                        </td>
+                        <td>
+                            <span class="badge-estado badge-@p.Estado.ToString().ToLower()">
+                                @p.Estado
+                            </span>
+                        </td>
+                        <td class="td-actions">
+                            <a asp-action="Details" asp-route-id="@p.Id" class="btn-accion btn-ver">Ver</a>
+                            <a asp-action="Edit"    asp-route-id="@p.Id" class="btn-accion btn-edit">Estado</a>
+                            <a asp-action="Delete"  asp-route-id="@p.Id" class="btn-accion btn-del">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        function filtrar(estado, btn) {
+            document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#tablaPostulaciones tbody tr').forEach(row => {
+                row.style.display = (estado === 'todos' || row.dataset.estado === estado)
+                    ? '' : 'none';
+            });
+        }
+    </script>
+}

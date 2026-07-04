@@ -1,0 +1,204 @@
+@model IEnumerable<ModeloEducacionDual.Models.Empresa>
+
+@{
+    ViewData["Title"] = "Empresas";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+<style>
+    .page-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 2rem;
+        padding-bottom: 1.2rem;
+        border-bottom: 1px solid #e8e0d0;
+    }
+    .page-eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #c9933a;
+        font-weight: 500;
+        margin-bottom: 0.4rem;
+    }
+    .page-title {
+        font-family: 'Fraunces', serif;
+        font-size: 2rem;
+        color: #0f1e35;
+        font-weight: 300;
+    }
+    .btn-nuevo {
+        background: #0f1e35;
+        color: #f5f0e8;
+        border: none;
+        padding: 0.65rem 1.4rem;
+        border-radius: 6px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 0.2s, transform 0.15s;
+        display: inline-block;
+    }
+    .btn-nuevo:hover { background: #c9933a; color: #fff; transform: translateY(-1px); }
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: #fff;
+        border-radius: 10px;
+        border: 1.5px dashed #e8e0d0;
+    }
+    .empty-state p { color: #8a8070; font-size: 0.95rem; margin-bottom: 1.2rem; }
+    .empresas-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.2rem;
+    }
+    .empresa-card {
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+        border: 1px solid #f0ece4;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .empresa-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+    .card-top {
+        background: #0f1e35;
+        padding: 1.4rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    .empresa-avatar {
+        width: 42px; height: 42px;
+        background: #c9933a;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Fraunces', serif;
+        color: #0f1e35;
+        font-size: 1rem;
+        font-weight: 400;
+        flex-shrink: 0;
+    }
+    .card-nombre {
+        font-family: 'Fraunces', serif;
+        color: #f5f0e8;
+        font-size: 0.95rem;
+        font-weight: 300;
+        line-height: 1.3;
+    }
+    .card-body { padding: 1.2rem 1.5rem; }
+    .card-field {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-bottom: 0.8rem;
+    }
+    .card-field:last-of-type { margin-bottom: 0; }
+    .card-label {
+        font-size: 0.65rem;
+        font-weight: 500;
+        color: #b0a898;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+    .card-value { font-size: 0.85rem; color: #0f1e35; }
+    .sector-badge {
+        background: #f0ece4;
+        color: #5a4a35;
+        font-size: 0.72rem;
+        font-weight: 500;
+        padding: 3px 10px;
+        border-radius: 20px;
+        display: inline-block;
+    }
+    .vacantes-count {
+        color: #c9933a;
+        font-size: 0.82rem;
+        font-weight: 500;
+    }
+    .card-actions {
+        display: flex;
+        gap: 0.5rem;
+        padding: 1rem 1.5rem;
+        border-top: 1px solid #f0ece4;
+    }
+    .btn-accion {
+        flex: 1;
+        text-align: center;
+        font-size: 0.75rem;
+        padding: 0.45rem 0;
+        border-radius: 5px;
+        text-decoration: none;
+        border: 1.5px solid;
+        transition: all 0.15s;
+        display: inline-block;
+    }
+    .btn-ver  { border-color: #e8e0d0; color: #8a8070; }
+    .btn-ver:hover  { border-color: #0f1e35; color: #0f1e35; }
+    .btn-edit { border-color: #c9933a; color: #c9933a; }
+    .btn-edit:hover { background: #c9933a; color: #fff; }
+    .btn-del  { border-color: #e05a5a; color: #e05a5a; }
+    .btn-del:hover  { background: #e05a5a; color: #fff; }
+</style>
+
+<div class="page-header">
+    <div>
+        <div class="page-eyebrow">Gestión de empresas</div>
+        <div class="page-title">Empresas</div>
+    </div>
+    <a asp-action="Create" class="btn-nuevo">+ Nueva empresa</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <p>No hay empresas registradas aún.</p>
+        <a asp-action="Create" class="btn-nuevo">Registrar primera empresa</a>
+    </div>
+}
+else
+{
+    <div class="empresas-grid">
+        @foreach (var e in Model)
+        {
+            <div class="empresa-card">
+                <div class="card-top">
+                    <div class="empresa-avatar">
+                        @e.NombreEmpresa.Substring(0, 1).ToUpper()@(e.NombreEmpresa.Split(' ').Length > 1 ? e.NombreEmpresa.Split(' ')[1].Substring(0, 1).ToUpper() : "")
+                    </div>
+                    <div class="card-nombre">@e.NombreEmpresa</div>
+                </div>
+                <div class="card-body">
+                    <div class="card-field">
+                        <span class="card-label">Sector</span>
+                        <span class="sector-badge">@e.Sector</span>
+                    </div>
+                    <div class="card-field">
+                        <span class="card-label">Correo</span>
+                        <span class="card-value">@e.Email</span>
+                    </div>
+                    <div class="card-field">
+                        <span class="card-label">Vacantes activas</span>
+                        <span class="vacantes-count">
+                            @(e.Vacantes?.Count(v => v.Activa) ?? 0) vacantes
+                        </span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a asp-action="Details" asp-route-id="@e.Id" class="btn-accion btn-ver">Ver</a>
+                    <a asp-action="Edit"    asp-route-id="@e.Id" class="btn-accion btn-edit">Editar</a>
+                    <a asp-action="Delete"  asp-route-id="@e.Id" class="btn-accion btn-del">Eliminar</a>
+                </div>
+            </div>
+        }
+    </div>
+}
