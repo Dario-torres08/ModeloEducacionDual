@@ -1,0 +1,180 @@
+@model IEnumerable<ModeloEducacionDual.Models.Estudiante>
+
+@{
+    ViewData["Title"] = "Estudiantes";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+<style>
+    .page-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 2rem;
+        padding-bottom: 1.2rem;
+        border-bottom: 1px solid #e8e0d0;
+    }
+    .page-eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #c9933a;
+        font-weight: 500;
+        margin-bottom: 0.4rem;
+    }
+    .page-title {
+        font-family: 'Fraunces', serif;
+        font-size: 2rem;
+        color: #0f1e35;
+        font-weight: 300;
+    }
+    .btn-nuevo {
+        background: #0f1e35;
+        color: #f5f0e8;
+        border: none;
+        padding: 0.65rem 1.4rem;
+        border-radius: 6px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 0.2s, transform 0.15s;
+        display: inline-block;
+    }
+    .btn-nuevo:hover {
+        background: #c9933a;
+        color: #fff;
+        transform: translateY(-1px);
+    }
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: #fff;
+        border-radius: 10px;
+        border: 1.5px dashed #e8e0d0;
+    }
+    .empty-state p {
+        color: #8a8070;
+        font-size: 0.95rem;
+        margin-bottom: 1.2rem;
+    }
+    .students-table {
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    }
+    .students-table table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .students-table thead {
+        background: #0f1e35;
+    }
+    .students-table thead th {
+        color: rgba(245,240,232,0.7);
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 1rem 1.2rem;
+        text-align: left;
+    }
+    .students-table tbody tr {
+        border-bottom: 1px solid #f0ece4;
+        transition: background 0.15s;
+    }
+    .students-table tbody tr:last-child { border-bottom: none; }
+    .students-table tbody tr:hover { background: #faf8f5; }
+    .students-table tbody td {
+        padding: 1rem 1.2rem;
+        font-size: 0.88rem;
+        color: #0f1e35;
+        vertical-align: middle;
+    }
+    .student-name { font-weight: 500; }
+    .student-numcontrol {
+        font-family: monospace;
+        font-size: 0.82rem;
+        color: #8a8070;
+        background: #f0ece4;
+        padding: 2px 8px;
+        border-radius: 4px;
+    }
+    .badge-semestre {
+        background: #e8f0fb;
+        color: #1a4a8a;
+        font-size: 0.72rem;
+        font-weight: 500;
+        padding: 3px 10px;
+        border-radius: 20px;
+    }
+    .td-actions { text-align: right; }
+    .btn-accion {
+        font-size: 0.78rem;
+        padding: 0.35rem 0.85rem;
+        border-radius: 5px;
+        text-decoration: none;
+        border: 1.5px solid;
+        margin-left: 4px;
+        transition: all 0.15s;
+        display: inline-block;
+    }
+    .btn-ver  { border-color: #e8e0d0; color: #8a8070; }
+    .btn-ver:hover  { border-color: #0f1e35; color: #0f1e35; }
+    .btn-edit { border-color: #c9933a; color: #c9933a; }
+    .btn-edit:hover { background: #c9933a; color: #fff; }
+    .btn-del  { border-color: #e05a5a; color: #e05a5a; }
+    .btn-del:hover  { background: #e05a5a; color: #fff; }
+</style>
+
+<div class="page-header">
+    <div>
+        <div class="page-eyebrow">Gestión de estudiantes</div>
+        <div class="page-title">Estudiantes</div>
+    </div>
+    <a asp-action="Create" class="btn-nuevo">+ Nuevo estudiante</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <p>No hay estudiantes registrados aún.</p>
+        <a asp-action="Create" class="btn-nuevo">Registrar primer estudiante</a>
+    </div>
+}
+else
+{
+    <div class="students-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Num. control</th>
+                    <th>Nombre</th>
+                    <th>Carrera</th>
+                    <th>Semestre</th>
+                    <th>Correo</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var e in Model)
+                {
+                    <tr>
+                        <td><span class="student-numcontrol">@e.NumControl</span></td>
+                        <td class="student-name">@e.Apellido, @e.Nombre</td>
+                        <td>@e.Carrera</td>
+                        <td><span class="badge-semestre">@e.Semestre° sem.</span></td>
+                        <td>@e.CorreoElectronico</td>
+                    <td class="td-actions">
+                            <a asp-action="Details" asp-route-id="@e.Id" class="btn-accion btn-ver">Ver</a>
+                            <a asp-action="Edit"    asp-route-id="@e.Id" class="btn-accion btn-edit">Editar</a>
+                            <a asp-action="Delete"  asp-route-id="@e.Id" class="btn-accion btn-del">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

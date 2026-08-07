@@ -1,0 +1,17 @@
+# Temporary build/debug log artifacts
+build_log*.txt
+build_output.txt
+build_error.txt
+build_final.txt
+build_out.txt
+build_result.txt
+build_verify*.txt
+build_current.txt
+db_update*.txt
+drop_db.txt
+final_build.txt
+mig_init.txt
+miglist*.txt
+migracion_result.txt
+remove_mig.txt
+

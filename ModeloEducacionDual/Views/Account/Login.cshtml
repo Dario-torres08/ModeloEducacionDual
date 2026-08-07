@@ -1,0 +1,318 @@
+@model ModeloEducacionDual.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Iniciar sesión";
+    Layout = null; // Sin navbar — página independiente
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Iniciar sesión — Modelo Educación Dual</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f0ece4;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        /* Panel izquierdo */
+        .left-panel {
+            background: #0f1e35;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            bottom: -80px; right: -80px;
+            width: 360px; height: 360px;
+            border: 1px solid rgba(201,147,58,0.12);
+            border-radius: 50%;
+        }
+        .left-panel::after {
+            content: '';
+            position: absolute;
+            bottom: 20px; right: 20px;
+            width: 220px; height: 220px;
+            border: 1px solid rgba(201,147,58,0.07);
+            border-radius: 50%;
+        }
+        .left-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-dot {
+            width: 10px; height: 10px;
+            background: #c9933a;
+            border-radius: 50%;
+        }
+        .logo-text {
+            font-family: 'Fraunces', serif;
+            color: #f5f0e8;
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+        .left-content { position: relative; z-index: 2; }
+        .left-eyebrow {
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #c9933a;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        .left-title {
+            font-family: 'Fraunces', serif;
+            color: #f5f0e8;
+            font-size: 2.8rem;
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 1.2rem;
+        }
+        .left-title em { font-style: italic; color: #c9933a; }
+        .left-desc {
+            color: rgba(245,240,232,0.45);
+            font-size: 0.88rem;
+            line-height: 1.7;
+            max-width: 340px;
+        }
+        .left-roles {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            position: relative;
+            z-index: 2;
+        }
+        .role-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.7rem 1rem;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 6px;
+        }
+        .role-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .dot-coord  { background: #c9933a; }
+        .dot-emp    { background: #2d6cdf; }
+        .dot-est    { background: #27ae60; }
+        .role-name  { font-size: 0.8rem; color: rgba(245,240,232,0.6); }
+
+        /* Panel derecho — formulario */
+        .right-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 2rem;
+        }
+        .form-wrap { width: 100%; max-width: 400px; }
+        .form-header { margin-bottom: 2.5rem; }
+        .form-eyebrow {
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #c9933a;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        .form-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.8rem;
+            color: #0f1e35;
+            font-weight: 300;
+        }
+        .form-sub {
+            font-size: 0.82rem;
+            color: #8a8070;
+            margin-top: 0.4rem;
+        }
+        .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1.2rem; }
+        .field label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #0f1e35;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .field input {
+            border: 1.5px solid #e8e0d0;
+            border-radius: 6px;
+            padding: 0.8rem 1rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            color: #0f1e35;
+            background: #faf8f5;
+            transition: border-color 0.2s, background 0.2s;
+            outline: none;
+            width: 100%;
+        }
+        .field input:focus {
+            border-color: #c9933a;
+            background: #fff;
+        }
+        .field .text-danger { font-size: 0.75rem; color: #e05a5a; }
+        .remember-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.8rem;
+        }
+        .remember-check {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.82rem;
+            color: #8a8070;
+            cursor: pointer;
+        }
+        .remember-check input[type="checkbox"] {
+            accent-color: #c9933a;
+            width: 15px; height: 15px;
+        }
+        .btn-login {
+            width: 100%;
+            background: #0f1e35;
+            color: #f5f0e8;
+            border: none;
+            padding: 0.9rem;
+            border-radius: 6px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            letter-spacing: 0.02em;
+        }
+        .btn-login:hover { background: #c9933a; transform: translateY(-1px); }
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e8e0d0;
+        }
+        .divider span { font-size: 0.75rem; color: #b0a898; }
+        .btn-registro {
+            width: 100%;
+            background: transparent;
+            color: #0f1e35;
+            border: 1.5px solid #e8e0d0;
+            padding: 0.85rem;
+            border-radius: 6px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+        .btn-registro:hover { border-color: #0f1e35; background: #0f1e35; color: #f5f0e8; }
+        .alert-danger {
+            background: #fff5f5;
+            border-left: 3px solid #e05a5a;
+            padding: 0.8rem 1rem;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 1.2rem;
+            font-size: 0.82rem;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Panel izquierdo -->
+    <div class="left-panel">
+        <div class="left-logo">
+            <div class="logo-dot"></div>
+            <span class="logo-text">Instituto Tecnológico de Hermosillo</span>
+        </div>
+
+        <div class="left-content">
+            <div class="left-eyebrow">Sistema de gestión</div>
+            <div class="left-title">Modelo de<br><em>Educación</em><br>Dual</div>
+            <p class="left-desc">
+                Plataforma de vinculación entre estudiantes, empresas
+                y el programa de educación dual del ITH.
+            </p>
+        </div>
+
+        <div class="left-roles">
+          
+              
+            </div>
+         
+            
+             
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel derecho -->
+    <div class="right-panel">
+        <div class="form-wrap">
+            <div class="form-header">
+                <div class="form-eyebrow">Bienvenido</div>
+                <div class="form-title">Iniciar sesión</div>
+                <div class="form-sub">Ingresa con tu cuenta institucional</div>
+            </div>
+
+            <form asp-action="Login" asp-controller="Account" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert-danger"></div>
+
+                <div class="field">
+                    <label asp-for="Email">Correo electrónico</label>
+                    <input asp-for="Email" type="email"
+                           placeholder="usuario@ith.edu.mx" autocomplete="email"/>
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Password">Contraseña</label>
+                    <input asp-for="Password" type="password"
+                           placeholder="••••••••" autocomplete="current-password"/>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="remember-row">
+                    <label class="remember-check">
+                        <input asp-for="RecordarMe" type="checkbox"/>
+                        Recordarme
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-login">Ingresar al sistema</button>
+            </form>
+
+            <div class="divider"><span>o</span></div>
+
+            <a asp-action="Registro" asp-controller="Account" class="btn-registro">
+                Crear nueva cuenta
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,352 @@
+@model ModeloEducacionDual.Models.RegistroViewModel
+
+@{
+    ViewData["Title"] = "Crear cuenta";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Crear cuenta — Modelo Educación Dual</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f0ece4;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        /* Panel izquierdo igual que Login */
+        .left-panel {
+            background: #0f1e35;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            bottom: -80px; right: -80px;
+            width: 360px; height: 360px;
+            border: 1px solid rgba(201,147,58,0.12);
+            border-radius: 50%;
+        }
+        .left-panel::after {
+            content: '';
+            position: absolute;
+            bottom: 20px; right: 20px;
+            width: 220px; height: 220px;
+            border: 1px solid rgba(201,147,58,0.07);
+            border-radius: 50%;
+        }
+        .left-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-dot { width: 10px; height: 10px; background: #c9933a; border-radius: 50%; }
+        .logo-text {
+            font-family: 'Fraunces', serif;
+            color: #f5f0e8;
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+        .left-content { position: relative; z-index: 2; }
+        .left-eyebrow {
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #c9933a;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        .left-title {
+            font-family: 'Fraunces', serif;
+            color: #f5f0e8;
+            font-size: 2.8rem;
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 1.2rem;
+        }
+        .left-title em { font-style: italic; color: #c9933a; }
+        .left-desc {
+            color: rgba(245,240,232,0.45);
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+        .left-back {
+            position: relative;
+            z-index: 2;
+            color: rgba(245,240,232,0.35);
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .left-back:hover { color: #c9933a; }
+
+        /* Panel derecho */
+        .right-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 2rem;
+            overflow-y: auto;
+        }
+        .form-wrap { width: 100%; max-width: 420px; }
+        .form-header { margin-bottom: 2rem; }
+        .form-eyebrow {
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #c9933a;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        .form-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.8rem;
+            color: #0f1e35;
+            font-weight: 300;
+        }
+        .form-sub { font-size: 0.82rem; color: #8a8070; margin-top: 0.4rem; }
+        .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1.1rem; }
+        .field label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #0f1e35;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .field input {
+            border: 1.5px solid #e8e0d0;
+            border-radius: 6px;
+            padding: 0.8rem 1rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            color: #0f1e35;
+            background: #faf8f5;
+            transition: border-color 0.2s, background 0.2s;
+            outline: none;
+            width: 100%;
+        }
+        .field input:focus { border-color: #c9933a; background: #fff; }
+        .field .text-danger { font-size: 0.75rem; color: #e05a5a; }
+
+        /* Selector de rol con tarjetas */
+        .rol-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #0f1e35;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.6rem;
+            margin-bottom: 1.2rem;
+        }
+        .rol-option { position: relative; }
+        .rol-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0; height: 0;
+        }
+        .rol-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.9rem 0.5rem;
+            border: 2px solid #e8e0d0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #faf8f5;
+            text-align: center;
+        }
+        .rol-card:hover { border-color: #0f1e35; }
+        .rol-option input:checked + .rol-card.coord {
+            border-color: #c9933a;
+            background: #fef9f0;
+        }
+        .rol-option input:checked + .rol-card.empresa {
+            border-color: #2d6cdf;
+            background: #f0f4ff;
+        }
+        .rol-option input:checked + .rol-card.estudiante {
+            border-color: #27ae60;
+            background: #f0fff6;
+        }
+        .rol-icon { font-size: 1.3rem; }
+        .rol-nombre { font-size: 0.72rem; font-weight: 500; color: #0f1e35; }
+        .rol-desc   { font-size: 0.65rem; color: #8a8070; line-height: 1.3; }
+
+        .section-divider {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #b0a898;
+            margin: 1.2rem 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .section-divider::after { content: ''; flex: 1; height: 1px; background: #e8e0d0; }
+        .btn-registro {
+            width: 100%;
+            background: #0f1e35;
+            color: #f5f0e8;
+            border: none;
+            padding: 0.9rem;
+            border-radius: 6px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+        }
+        .btn-registro:hover { background: #c9933a; transform: translateY(-1px); }
+        .btn-login {
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin-top: 1rem;
+            color: #8a8070;
+            font-size: 0.82rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .btn-login:hover { color: #0f1e35; }
+        .alert-danger {
+            background: #fff5f5;
+            border-left: 3px solid #e05a5a;
+            padding: 0.8rem 1rem;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 1.2rem;
+            font-size: 0.82rem;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Panel izquierdo -->
+    <div class="left-panel">
+        <div class="left-logo">
+            <div class="logo-dot"></div>
+            <span class="logo-text">Instituto Tecnológico de Hermosillo</span>
+        </div>
+
+        <div class="left-content">
+            <div class="left-eyebrow">Nueva cuenta</div>
+            <div class="left-title">Únete al<br><em>programa</em><br>dual</div>
+            <p class="left-desc">
+                Regístrate según tu rol en el sistema. Una vez creada tu cuenta,
+                tendrás acceso a las funciones correspondientes a tu perfil.
+            </p>
+        </div>
+
+        <a asp-action="Login" asp-controller="Account" class="left-back">
+            ← Volver al inicio de sesión
+        </a>
+    </div>
+
+    <!-- Panel derecho -->
+    <div class="right-panel">
+        <div class="form-wrap">
+            <div class="form-header">
+                <div class="form-eyebrow">Registro</div>
+                <div class="form-title">Crear cuenta</div>
+                <div class="form-sub">Selecciona tu rol y completa tus datos</div>
+            </div>
+
+            <form asp-action="Registro" asp-controller="Account" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert-danger"></div>
+
+                <!-- Selector de rol -->
+                <span class="rol-label">Tipo de usuario</span>
+                <div class="roles-grid">
+                    <div class="rol-option">
+                        <input type="radio" asp-for="Rol"
+                               value="CoordinadorITH" id="rol-coord"/>
+                        <label class="rol-card coord" for="rol-coord">
+                            <span class="rol-icon">🎓</span>
+                            <span class="rol-nombre">Coordinador</span>
+                            <span class="rol-desc">ITH</span>
+                        </label>
+                    </div>
+                    <div class="rol-option">
+                        <input type="radio" asp-for="Rol"
+                               value="Empresa" id="rol-emp"/>
+                        <label class="rol-card empresa" for="rol-emp">
+                            <span class="rol-icon">🏢</span>
+                            <span class="rol-nombre">Empresa</span>
+                            <span class="rol-desc">Participante</span>
+                        </label>
+                    </div>
+                    <div class="rol-option">
+                        <input type="radio" asp-for="Rol"
+                               value="Estudiante" id="rol-est"/>
+                        <label class="rol-card estudiante" for="rol-est">
+                            <span class="rol-icon">📚</span>
+                            <span class="rol-nombre">Estudiante</span>
+                            <span class="rol-desc">ITH</span>
+                        </label>
+                    </div>
+                </div>
+                <span asp-validation-for="Rol" class="text-danger"
+                      style="font-size:0.75rem;color:#e05a5a;display:block;margin-bottom:1rem"></span>
+
+                <div class="section-divider">Datos de acceso</div>
+
+                <div class="field">
+                    <label asp-for="Email">Correo electrónico</label>
+                    <input asp-for="Email" type="email"
+                           placeholder="usuario@ith.edu.mx"/>
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Password">Contraseña</label>
+                    <input asp-for="Password" type="password"
+                           placeholder="Mínimo 6 caracteres"/>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="ConfirmarPassword">Confirmar contraseña</label>
+                    <input asp-for="ConfirmarPassword" type="password"
+                           placeholder="Repite tu contraseña"/>
+                    <span asp-validation-for="ConfirmarPassword" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn-registro">Crear cuenta</button>
+            </form>
+
+            <a asp-action="Login" asp-controller="Account" class="btn-login">
+                ¿Ya tienes cuenta? Inicia sesión
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+@model ModeloEducacionDual.Models.Vacante
+
+@{
+    ViewData["Title"] = "Eliminar vacante";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+<style>
+    .delete-wrap { max-width: 560px; margin: 4rem auto; }
+    .delete-card {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+    }
+    .delete-top { background: #0f1e35; padding: 2rem 2.2rem; }
+    .delete-eyebrow {
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #e05a5a;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+    }
+    .delete-title {
+        font-family: 'Fraunces', serif;
+        color: #f5f0e8;
+        font-size: 1.4rem;
+        font-weight: 300;
+    }
+    .delete-body { padding: 2rem 2.2rem; }
+    .delete-warning {
+        background: #fff5f5;
+        border-left: 3px solid #e05a5a;
+        padding: 0.9rem 1rem;
+        border-radius: 0 6px 6px 0;
+        margin-bottom: 1.8rem;
+        font-size: 0.85rem;
+        color: #721c24;
+        line-height: 1.5;
+    }
+    .vacante-summary {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+        margin-bottom: 1.5rem;
+        padding: 1.2rem;
+        background: #faf8f5;
+        border-radius: 8px;
+        border: 1px solid #e8e0d0;
+    }
+    .summary-row { display: flex; justify-content: space-between; align-items: center; }
+    .summary-label {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: #8a8070;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+    .summary-value { font-size: 0.88rem; color: #0f1e35; }
+    .badge-activa {
+        background: #d1f2e0;
+        color: #155724;
+        font-size: 0.72rem;
+        padding: 2px 10px;
+        border-radius: 20px;
+    }
+    .badge-inactiva {
+        background: #f0ece4;
+        color: #8a8070;
+        font-size: 0.72rem;
+        padding: 2px 10px;
+        border-radius: 20px;
+    }
+    .postulaciones-warning {
+        background: #fef3cd;
+        border-left: 3px solid #c9933a;
+        padding: 0.8rem 1rem;
+        border-radius: 0 6px 6px 0;
+        margin-bottom: 1.5rem;
+        font-size: 0.82rem;
+        color: #856404;
+    }
+    .delete-actions { display: flex; gap: 1rem; }
+    .btn-confirm {
+        background: #e05a5a;
+        color: #fff;
+        border: none;
+        padding: 0.75rem 1.8rem;
+        border-radius: 6px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.88rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+    .btn-confirm:hover { background: #c04040; }
+    .btn-cancel {
+        background: none;
+        border: 1.5px solid #e8e0d0;
+        color: #8a8070;
+        padding: 0.75rem 1.5rem;
+        border-radius: 6px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.88rem;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+    .btn-cancel:hover { border-color: #0f1e35; color: #0f1e35; }
+</style>
+
+<div class="delete-wrap">
+    <div class="delete-card">
+        <div class="delete-top">
+            <div class="delete-eyebrow">Acción irreversible</div>
+            <div class="delete-title">Eliminar vacante</div>
+        </div>
+        <div class="delete-body">
+            <div class="delete-warning">
+                Esta acción eliminará permanentemente la vacante del sistema.
+            </div>
+
+            <div class="vacante-summary">
+                <div class="summary-row">
+                    <span class="summary-label">Título</span>
+                    <span class="summary-value">@Model.Titulo</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Empresa</span>
+                    <span class="summary-value">@Model.Empresa?.NombreEmpresa</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Carrera</span>
+                    <span class="summary-value">@Model.CarreraSolicitada</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Estado</span>
+                    @if (Model.Activa)
+                    {
+                        <span class="badge-activa">Activa</span>
+                    }
+                    else
+                    {
+                        <span class="badge-inactiva">Inactiva</span>
+                    }
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Postulaciones</span>
+                    <span class="summary-value">@(Model.Postulaciones?.Count ?? 0)</span>
+                </div>
+            </div>
+
+            @if (Model.Postulaciones != null && Model.Postulaciones.Any())
+            {
+                <div class="postulaciones-warning">
+                    Esta vacante tiene @Model.Postulaciones.Count postulación(es) asociada(s)
+                    que también serán eliminadas.
+                </div>
+            }
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id"/>
+                <div class="delete-actions">
+                    <button type="submit" class="btn-confirm">Sí, eliminar</button>
+                    <a asp-action="Index" class="btn-cancel">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

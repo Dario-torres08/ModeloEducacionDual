@@ -1,0 +1,575 @@
+@model ModeloEducacionDual.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+<style>
+    .dashboard { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+    /* Hero */
+    .hero {
+        background: #0f1e35;
+        border-radius: 12px;
+        padding: 2.5rem 3rem;
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+    .hero::after {
+        content: '';
+        position: absolute;
+        right: -60px; top: -60px;
+        width: 300px; height: 300px;
+        border: 1px solid rgba(201,147,58,0.15);
+        border-radius: 50%;
+    }
+    .hero::before {
+        content: '';
+        position: absolute;
+        right: 20px; top: 20px;
+        width: 180px; height: 180px;
+        border: 1px solid rgba(201,147,58,0.08);
+        border-radius: 50%;
+    }
+    .hero-eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #c9933a;
+        font-weight: 500;
+        margin-bottom: 0.6rem;
+    }
+    .hero h1 {
+        font-family: 'Fraunces', serif;
+        color: #f5f0e8;
+        font-size: 2.2rem;
+        font-weight: 300;
+        margin-bottom: 0.5rem;
+        line-height: 1.15;
+    }
+    .hero h1 em { font-style: italic; color: #c9933a; }
+    .hero-sub {
+        color: rgba(245,240,232,0.5);
+        font-size: 0.9rem;
+        max-width: 480px;
+    }
+    .hero-ctas {
+        display: flex;
+        gap: 0.8rem;
+        margin-top: 1.8rem;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 2;
+    }
+    .btn-hero-primary {
+        background: #c9933a;
+        color: #0f1e35;
+        border: none;
+        padding: 0.65rem 1.4rem;
+        border-radius: 6px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 0.2s, transform 0.15s;
+        display: inline-block;
+    }
+    .btn-hero-primary:hover { background: #e8b86d; transform: translateY(-1px); }
+    .btn-hero-outline {
+        background: transparent;
+        color: rgba(245,240,232,0.7);
+        border: 1px solid rgba(245,240,232,0.2);
+        padding: 0.65rem 1.4rem;
+        border-radius: 6px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition: all 0.2s;
+        display: inline-block;
+    }
+    .btn-hero-outline:hover { border-color: #c9933a; color: #c9933a; }
+
+    /* Stats */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    .stat-card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 1.4rem 1.6rem;
+        box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+        border: 1px solid #f0ece4;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        transition: transform 0.2s, box-shadow 0.2s;
+        text-decoration: none;
+    }
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 24px rgba(0,0,0,0.09);
+    }
+    .stat-eyebrow {
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #b0a898;
+        font-weight: 500;
+    }
+    .stat-num {
+        font-family: 'Fraunces', serif;
+        font-size: 2.2rem;
+        color: #0f1e35;
+        font-weight: 300;
+        line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: #8a8070; }
+    .stat-accent { width: 28px; height: 3px; border-radius: 2px; margin-top: 0.5rem; }
+    .accent-gold    { background: #c9933a; }
+    .accent-navy    { background: #0f1e35; }
+    .accent-green   { background: #27ae60; }
+    .accent-blue    { background: #2d6cdf; }
+
+    /* Postulaciones por estado */
+    .estado-bar {
+        background: #fff;
+        border-radius: 10px;
+        padding: 1.4rem 1.8rem;
+        box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+        border: 1px solid #f0ece4;
+        margin-bottom: 2rem;
+    }
+    .estado-bar-title {
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #b0a898;
+        font-weight: 500;
+        margin-bottom: 1rem;
+    }
+    .estado-bar-items {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .estado-item { display: flex; align-items: center; gap: 0.6rem; }
+    .estado-dot {
+        width: 10px; height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+    .dot-pendiente  { background: #c9933a; }
+    .dot-aceptada   { background: #27ae60; }
+    .dot-rechazada  { background: #e05a5a; }
+    .estado-count {
+        font-family: 'Fraunces', serif;
+        font-size: 1.2rem;
+        color: #0f1e35;
+        font-weight: 300;
+    }
+    .estado-name { font-size: 0.8rem; color: #8a8070; }
+    .estado-progress {
+        flex: 1;
+        height: 6px;
+        background: #f0ece4;
+        border-radius: 3px;
+        overflow: hidden;
+        min-width: 120px;
+    }
+    .progress-fill {
+        height: 100%;
+        border-radius: 3px;
+        transition: width 0.6s ease;
+    }
+    .fill-pendiente { background: #c9933a; }
+    .fill-aceptada  { background: #27ae60; }
+    .fill-rechazada { background: #e05a5a; }
+
+    /* Grid principal */
+    .main-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.2rem;
+        margin-bottom: 2rem;
+    }
+
+    /* Panels */
+    .panel {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+        border: 1px solid #f0ece4;
+        overflow: hidden;
+    }
+    .panel-header {
+        padding: 1.1rem 1.4rem;
+        border-bottom: 1px solid #f0ece4;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .panel-title {
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #b0a898;
+        font-weight: 500;
+    }
+    .panel-link {
+        font-size: 0.75rem;
+        color: #c9933a;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+    .panel-link:hover { color: #0f1e35; }
+
+    /* Vacantes recientes */
+    .vacante-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.4rem;
+        border-bottom: 1px solid #f0ece4;
+        transition: background 0.15s;
+        text-decoration: none;
+    }
+    .vacante-row:last-child { border-bottom: none; }
+    .vacante-row:hover { background: #faf8f5; }
+    .vacante-info { flex: 1; }
+    .vacante-titulo { font-size: 0.88rem; font-weight: 500; color: #0f1e35; }
+    .vacante-empresa { font-size: 0.75rem; color: #8a8070; margin-top: 2px; }
+    .badge-activa {
+        background: #d1f2e0;
+        color: #155724;
+        font-size: 0.65rem;
+        font-weight: 500;
+        padding: 3px 9px;
+        border-radius: 20px;
+        white-space: nowrap;
+    }
+
+    /* Postulaciones recientes */
+    .post-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.9rem 1.4rem;
+        border-bottom: 1px solid #f0ece4;
+        transition: background 0.15s;
+        text-decoration: none;
+    }
+    .post-row:last-child { border-bottom: none; }
+    .post-row:hover { background: #faf8f5; }
+    .post-info { flex: 1; }
+    .post-nombre { font-size: 0.88rem; font-weight: 500; color: #0f1e35; }
+    .post-vacante { font-size: 0.75rem; color: #8a8070; margin-top: 2px; }
+    .badge-estado {
+        font-size: 0.65rem;
+        font-weight: 500;
+        padding: 3px 9px;
+        border-radius: 20px;
+        white-space: nowrap;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+    .badge-pendiente  { background: #fef3cd; color: #856404; }
+    .badge-aceptada   { background: #d1f2e0; color: #155724; }
+    .badge-rechazada  { background: #fde8e8; color: #721c24; }
+
+    /* Empresas */
+    .empresa-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem 1.4rem;
+        border-bottom: 1px solid #f0ece4;
+        transition: background 0.15s;
+        text-decoration: none;
+    }
+    .empresa-row:last-child { border-bottom: none; }
+    .empresa-row:hover { background: #faf8f5; }
+    .empresa-avatar {
+        width: 34px; height: 34px;
+        background: #0f1e35;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #c9933a;
+        font-family: 'Fraunces', serif;
+        font-size: 0.85rem;
+        flex-shrink: 0;
+    }
+    .empresa-info { flex: 1; }
+    .empresa-nombre { font-size: 0.88rem; font-weight: 500; color: #0f1e35; }
+    .empresa-sector { font-size: 0.75rem; color: #8a8070; margin-top: 2px; }
+    .empresa-vacantes { font-size: 0.78rem; color: #c9933a; font-weight: 500; white-space: nowrap; }
+
+    /* Accesos rápidos */
+    .accesos-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    .acceso-card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 1.4rem;
+        box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+        border: 1px solid #f0ece4;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .acceso-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 24px rgba(0,0,0,0.09);
+        border-color: #c9933a;
+    }
+    .acceso-icon {
+        width: 36px; height: 36px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+    }
+    .icon-navy    { background: #0f1e35; }
+    .icon-gold    { background: #fef3cd; }
+    .icon-green   { background: #d1f2e0; }
+    .icon-blue    { background: #e8f0fb; }
+    .acceso-label { font-size: 0.82rem; font-weight: 500; color: #0f1e35; }
+    .acceso-desc  { font-size: 0.72rem; color: #8a8070; line-height: 1.4; }
+
+    /* Empty state */
+    .empty-row {
+        padding: 2rem 1.4rem;
+        text-align: center;
+        color: #b0a898;
+        font-size: 0.85rem;
+        font-style: italic;
+    }
+</style>
+
+<div class="dashboard">
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="hero-eyebrow">Instituto Tecnológico de Hermosillo</div>
+        <h1>Modelo de<br><em>Educación Dual</em></h1>
+        <p class="hero-sub">
+            Sistema de gestión de vinculación entre estudiantes, empresas y vacantes.
+        </p>
+        <div class="hero-ctas">
+            <a asp-controller="Postulacion" asp-action="Create" class="btn-hero-primary">
+                Registrar postulación
+            </a>
+            <a asp-controller="Estudiante" asp-action="Create" class="btn-hero-outline">
+                Nuevo estudiante
+            </a>
+            <a asp-controller="Empresa" asp-action="Create" class="btn-hero-outline">
+                Nueva empresa
+            </a>
+        </div>
+    </div>
+
+    <!-- Metricas principales -->
+    <div class="stats-grid">
+        <a asp-controller="Empresa" asp-action="Index" class="stat-card">
+            <span class="stat-eyebrow">Total</span>
+            <span class="stat-num">@Model.TotalEmpresas</span>
+            <span class="stat-label">Empresas participantes</span>
+            <div class="stat-accent accent-navy"></div>
+        </a>
+        <a asp-controller="Vacante" asp-action="Index" class="stat-card">
+            <span class="stat-eyebrow">Activas</span>
+            <span class="stat-num">@Model.TotalVacantesActivas</span>
+            <span class="stat-label">Vacantes disponibles</span>
+            <div class="stat-accent accent-gold"></div>
+        </a>
+        <a asp-controller="Estudiante" asp-action="Index" class="stat-card">
+            <span class="stat-eyebrow">Registrados</span>
+            <span class="stat-num">@Model.TotalEstudiantes</span>
+            <span class="stat-label">Estudiantes en el sistema</span>
+            <div class="stat-accent accent-blue"></div>
+        </a>
+        <a asp-controller="Postulacion" asp-action="Index" class="stat-card">
+            <span class="stat-eyebrow">Total</span>
+            <span class="stat-num">@Model.TotalPostulaciones</span>
+            <span class="stat-label">Postulaciones registradas</span>
+            <div class="stat-accent accent-green"></div>
+        </a>
+    </div>
+
+    <!-- Barra de estado de postulaciones -->
+    @if (Model.TotalPostulaciones > 0)
+    {
+        var pctPendiente  = (double)Model.PostulacionesPendientes  / Model.TotalPostulaciones * 100;
+        var pctAceptada   = (double)Model.PostulacionesAceptadas   / Model.TotalPostulaciones * 100;
+        var pctRechazada  = (double)Model.PostulacionesRechazadas  / Model.TotalPostulaciones * 100;
+
+        <div class="estado-bar">
+            <div class="estado-bar-title">Seguimiento de postulaciones</div>
+            <div class="estado-bar-items">
+                <div class="estado-item">
+                    <div class="estado-dot dot-pendiente"></div>
+                    <span class="estado-count">@Model.PostulacionesPendientes</span>
+                    <span class="estado-name">Pendientes</span>
+                </div>
+                <div class="estado-progress">
+                    <div class="progress-fill fill-pendiente"
+                         style="width:@pctPendiente.ToString("F0")%"></div>
+                </div>
+                <div class="estado-item">
+                    <div class="estado-dot dot-aceptada"></div>
+                    <span class="estado-count">@Model.PostulacionesAceptadas</span>
+                    <span class="estado-name">Aceptadas</span>
+                </div>
+                <div class="estado-progress">
+                    <div class="progress-fill fill-aceptada"
+                         style="width:@pctAceptada.ToString("F0")%"></div>
+                </div>
+                <div class="estado-item">
+                    <div class="estado-dot dot-rechazada"></div>
+                    <span class="estado-count">@Model.PostulacionesRechazadas</span>
+                    <span class="estado-name">Rechazadas</span>
+                </div>
+                <div class="estado-progress">
+                    <div class="progress-fill fill-rechazada"
+                         style="width:@pctRechazada.ToString("F0")%"></div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Panel principal: vacantes + postulaciones -->
+    <div class="main-grid">
+
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-title">Vacantes recientes</span>
+                <a asp-controller="Vacante" asp-action="Index" class="panel-link">Ver todas →</a>
+            </div>
+            @if (!Model.VacantesRecientes.Any())
+            {
+                <div class="empty-row">No hay vacantes activas registradas.</div>
+            }
+            else
+            {
+                @foreach (var v in Model.VacantesRecientes)
+                {
+                    <a asp-controller="Vacante" asp-action="Details"
+                       asp-route-id="@v.Id" class="vacante-row">
+                        <div class="vacante-info">
+                            <div class="vacante-titulo">@v.Titulo</div>
+                            <div class="vacante-empresa">
+                                @v.Empresa?.NombreEmpresa · @v.CarreraSolicitada
+                            </div>
+                        </div>
+                        <span class="badge-activa">Activa</span>
+                    </a>
+                }
+            }
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-title">Postulaciones recientes</span>
+                <a asp-controller="Postulacion" asp-action="Index" class="panel-link">Ver todas →</a>
+            </div>
+            @if (!Model.PostulacionesRecientes.Any())
+            {
+                <div class="empty-row">No hay postulaciones registradas.</div>
+            }
+            else
+            {
+                @foreach (var p in Model.PostulacionesRecientes)
+                {
+                    <a asp-controller="Postulacion" asp-action="Details"
+                       asp-route-id="@p.Id" class="post-row">
+                        <div class="post-info">
+                            <div class="post-nombre">
+                                @p.Estudiante?.Apellido, @p.Estudiante?.Nombre
+                            </div>
+                            <div class="post-vacante">@p.Vacante?.Titulo</div>
+                        </div>
+                        <span class="badge-estado badge-@p.Estado.ToString().ToLower()">
+                            @p.Estado
+                        </span>
+                    </a>
+                }
+            }
+        </div>
+
+    </div>
+
+    <!-- Empresas destacadas -->
+    <div class="panel" style="margin-bottom:2rem">
+        <div class="panel-header">
+            <span class="panel-title">Empresas con mas vacantes activas</span>
+            <a asp-controller="Empresa" asp-action="Index" class="panel-link">Ver todas →</a>
+        </div>
+        @if (!Model.EmpresasDestacadas.Any())
+        {
+            <div class="empty-row">No hay empresas registradas.</div>
+        }
+        else
+        {
+            @foreach (var e in Model.EmpresasDestacadas)
+            {
+                var iniciales = e.NombreEmpresa.Substring(0, 1).ToUpper() +
+                    (e.NombreEmpresa.Split(' ').Length > 1
+                        ? e.NombreEmpresa.Split(' ')[1].Substring(0, 1).ToUpper()
+                        : "");
+                var vacActivas = 0;
+                if (e.Vacantes != null) {
+                    foreach (var vac in e.Vacantes) {
+                        if (vac.Activa) { vacActivas++; }
+                    }
+                }
+                <a asp-controller="Empresa" asp-action="Details"
+                   asp-route-id="@e.Id" class="empresa-row">
+                    <div class="empresa-avatar">@iniciales</div>
+                    <div class="empresa-info">
+                        <div class="empresa-nombre">@e.NombreEmpresa</div>
+                        <div class="empresa-sector">@e.Sector · @e.Direccion</div>
+                    </div>
+                    <span class="empresa-vacantes">
+                        @vacActivas vacantes activas
+                    </span>
+                </a>
+            }
+        }
+    </div>
+
+    <!-- Accesos rapidos -->
+    <div class="accesos-grid">
+        <a asp-controller="Empresa" asp-action="Create" class="acceso-card">
+            <div class="acceso-icon icon-navy">🏢</div>
+            <div class="acceso-label">Nueva empresa</div>
+            <div class="acceso-desc">Registrar empresa participante en el programa</div>
+        </a>
+        <a asp-controller="Estudiante" asp-action="Create" class="acceso-card">
+            <div class="acceso-icon icon-blue">🎓</div>
+            <div class="acceso-label">Nuevo estudiante</div>
+            <div class="acceso-desc">Registrar estudiante en el sistema dual</div>
+        </a>
+        <a asp-controller="Postulacion" asp-action="Create" class="acceso-card">
+            <div class="acceso-icon icon-green">✅</div>
+            <div class="acceso-label">Nueva postulacion</div>
+            <div class="acceso-desc">Vincular estudiante con una vacante activa</div>
+        </a>
+    </div>
+
+</div>
